@@ -4,6 +4,8 @@ const connectToDB = require("./src/config/database");
 
 connectToDB()
 
-app.listen('https://interview-ai-chwn.onrender.com',()=>{
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT,()=>{
     console.log("surver is running on port 3000");
 })
