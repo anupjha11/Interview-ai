@@ -3,6 +3,12 @@ const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken")
 const blacklistModel = require("../model/blacklist.model")
 
+const cookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+};
+
 
 /**
  * @name registerUserController
@@ -43,7 +49,7 @@ const token = jwt.sign({
     expiresIn:"1d"
 })
 
-res.cookie("token",token)
+res.cookie("token",token, cookieOptions)
 
 res.status(201).json({
     message:"User register successfully",
@@ -87,7 +93,7 @@ async function loginUserController(req,res){
     expiresIn:"1d"
 })
 
-res.cookie("token",token)
+res.cookie("token",token, cookieOptions)
 
 res.status(200).json({
     message:"user login successfully",
