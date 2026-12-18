@@ -26,7 +26,7 @@ export const generateInterviewReport =async ({jobDescription, selfDescription, r
     /**
      * @description Service to get interview report by interviewId
      */
-   export const getInerviewReportById = async(inteviewId)=>{
+   export const getInerviewReportById = async(interviewId)=>{
 
       const response =await api.get(`/api/interview/report/${interviewId}`)
 
