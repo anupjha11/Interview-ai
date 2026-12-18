@@ -17,7 +17,7 @@ interviewRouter.post("/",authMiddleware.authUser,upload.single("resume"),intervi
  * @description get interview report by interviewId
  * @access private
  */
-interviewRouter.get("/report/:interviewid",authMiddleware.authUser,interviewController.getInterviewReportByIdController)
+interviewRouter.get("/report/:interviewId",authMiddleware.authUser,interviewController.getInterviewReportByIdController)
 
 /**
  * @router GET - /api/interview/
