@@ -1,4 +1,4 @@
-import {getAllInterviewReports, generateInterviewReport, getInerviewReportById, generateResumePdf} from '../services/interview.api'
+import {getAllInterviewReports, generateInterviewReport, getInterviewReportById, generateResumePdf} from '../services/interview.api'
 import { useContext , useEffect} from 'react'
 import { InterviewContex} from '../intereview.contex'
 import { useParams } from "react-router"
