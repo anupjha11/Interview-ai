@@ -12,67 +12,64 @@ export const useInterview = () =>{
 
     const {loading, setLoading, report, setReport, reports, setReports} = context
 
-    const generateReport=async({jobDescription,selfDescription, resumeFile})=>{
+    const generateReport = async ({ jobDescription, selfDescription, resumeFile }) => {
         setLoading(true)
-        try{
-            const response = await generateInterviewReport({jobDescription,selfDescription, resumeFile})
-            const interviewReport = response?.interviewReport ?? null
-            setReport(interviewReport)
-            return interviewReport
-        }catch(error){
-            console.error(error)
-            return null
-        }finally{
+        let response = null
+        try {
+            response = await generateInterviewReport({ jobDescription, selfDescription, resumeFile })
+            setReport(response.interviewReport)
+        } catch (error) {
+            console.log(error)
+        } finally {
             setLoading(false)
         }
+
+        return response.interviewReport
     }
 
-    const getReportById = async(interviewId) =>{
+  const getReportById = async (interviewId) => {
         setLoading(true)
-        try{
-            const response = await getInerviewReportById(interviewId)
-            const interviewReport = response?.interviewReport ?? null
-            setReport(interviewReport)
-            return interviewReport
-        }catch(error){
-            console.error(error)
-            return null
-        }finally{
+        let response = null
+        try {
+            response = await getInterviewReportById(interviewId)
+            setReport(response.interviewReport)
+        } catch (error) {
+            console.log(error)
+        } finally {
             setLoading(false)
         }
+        return response.interviewReport
     }
 
-    const getReports = async() =>{
+    const getReports = async () => {
         setLoading(true)
-        try{
-            const response = await getAllInterviewReports()
-            const interviewReports = response?.interviewReports ?? []
-            setReports(interviewReports)
-            return interviewReports
-        }catch(error){
-            console.error(error)
-            setReports([])
-            return []
-        }finally{
+        let response = null
+        try {
+            response = await getAllInterviewReports()
+            setReports(response.interviewReports)
+        } catch (error) {
+            console.log(error)
+        } finally {
             setLoading(false)
         }
+
+        return response.interviewReports
     }
 
     const getResumePdf = async (interviewReportId) => {
         setLoading(true)
+        let response = null
         try {
-            const response = await generateResumePdf({ interviewReportId })
+            response = await generateResumePdf({ interviewReportId })
             const url = window.URL.createObjectURL(new Blob([ response ], { type: "application/pdf" }))
             const link = document.createElement("a")
             link.href = url
             link.setAttribute("download", `resume_${interviewReportId}.pdf`)
             document.body.appendChild(link)
             link.click()
-            link.remove()
-            window.URL.revokeObjectURL(url)
         }
         catch (error) {
-            console.error(error)
+            console.log(error)
         } finally {
             setLoading(false)
         }
