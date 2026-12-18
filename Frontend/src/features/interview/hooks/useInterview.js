@@ -32,7 +32,7 @@ export const useInterview = () =>{
         try{
         response = await getInerviewReportById(interviewId)
           setReport(response.interviewReport)
-        }catch(err){
+        }catch(error){
           console.log(error)
         }finally{
           setLoading(false);
@@ -46,7 +46,7 @@ export const useInterview = () =>{
         try{
         response = await getAllInterviewReports()
          setReports(response.interviewReports)
-        }catch(err){
+        }catch(error){
          console.log(error)
         }finally{
          setLoading(false);
