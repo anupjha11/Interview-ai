@@ -16,10 +16,10 @@ export const generateInterviewReport =async ({jobDescription, selfDescription, r
 
     const response =await api.post("/api/interview/",formData
                                    // ,{
-    //     headers:{
-    //         "Content-Type":"multipart/form-data"
-    //     }
-    // }
+        headers:{
+            "Content-Type":"multipart/form-data"
+        }
+    }
                                        )
  return response.data
 }
